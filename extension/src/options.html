@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KB Link Engine settings</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>KB Link Engine settings</h1>
+
+    <fieldset>
+      <legend>Address bar</legend>
+      <p>Type <kbd>kb</kbd>, a space and a number. Choose the view it opens:</p>
+      <label><input type="radio" name="view" value="external"> External (partner or customer login)</label>
+      <label><input type="radio" name="view" value="internal"> Internal (Broadcom login)</label>
+      <p>To pick the other view once, type <kbd>kb i 318697</kbd> or <kbd>kb e 318697</kbd>.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Old KB links</legend>
+      <label><input type="checkbox" id="redirect"> Open old knowledge.broadcom.com links in the internal view</label>
+      <p>Chrome asks for access to that site when you turn this on. Leave it off if you only have a partner login. Links with old VMware numbers still open in the external view.</p>
+      <p id="redirect-message" role="status"></p>
+    </fieldset>
+
+    <form id="templates" novalidate>
+      <h2>Link formats</h2>
+      <p>If Broadcom changes its links again, edit them here. <code>{id}</code> stands for the KB number.</p>
+      <label for="external">External</label>
+      <input id="external" name="external" spellcheck="false">
+      <p class="problem" data-for="external"></p>
+      <label for="internal">Internal</label>
+      <input id="internal" name="internal" spellcheck="false">
+      <p class="problem" data-for="internal"></p>
+      <label for="externalLegacy">External, for old VMware numbers</label>
+      <input id="externalLegacy" name="externalLegacy" spellcheck="false">
+      <p class="problem" data-for="externalLegacy"></p>
+      <div class="actions">
+        <button type="submit">Save link formats</button>
+        <button type="button" id="reset">Restore original formats</button>
+        <span id="saved" role="status"></span>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

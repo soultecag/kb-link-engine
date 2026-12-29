@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light dark;
+  --ground: #ffffff;
+  --well: #eef2f5;
+  --ink: #17222e;
+  --quiet: #566472;
+  --line: #cdd6de;
+  --external: #0e6a78;
+  --internal: #7a2e6e;
+  --on-view: #ffffff;
+  --note: #7a4d00;
+  --note-ground: #fdf0d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1b232c;
+    --well: #26313c;
+    --ink: #e7edf2;
+    --quiet: #a3b0bc;
+    --line: #3c4a57;
+    --external: #6fcbd8;
+    --internal: #e3a2d8;
+    --on-view: #14202a;
+    --note: #f3cf85;
+    --note-ground: #43351a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, sans-serif;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a { color: var(--external); }

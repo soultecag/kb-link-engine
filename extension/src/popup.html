@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KB Link Engine</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label for="input">KB number, link or text</label>
+  <textarea id="input" rows="2" spellcheck="false" autofocus placeholder="318697, or paste an email with KB links"></textarea>
+
+  <p id="message" role="status" hidden></p>
+  <ul id="results"></ul>
+
+  <div id="copy-all" hidden>
+    <button type="button" data-view="external">Copy all external</button>
+    <button type="button" data-view="internal">Copy all internal</button>
+  </div>
+
+  <footer>
+    <label for="format">Copy as</label>
+    <select id="format">
+      <option value="url">Link only</option>
+      <option value="markdown">Markdown</option>
+      <option value="rich">Word and Teams</option>
+    </select>
+    <button type="button" id="settings">Settings</button>
+  </footer>
+
+  <template id="row">
+    <li>
+      <div class="head"><strong class="number"></strong><span class="old">Old VMware number</span></div>
+      <p class="title"></p>
+      <div class="views">
+        <div class="view external">
+          <button type="button" class="open">Open external</button><button type="button" class="copy">Copy</button>
+        </div>
+        <div class="view internal">
+          <button type="button" class="open">Open internal</button><button type="button" class="copy">Copy</button>
+        </div>
+      </div>
+      <p class="hint"></p>
+      <button type="button" class="switch"></button>
+    </li>
+  </template>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

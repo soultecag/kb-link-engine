@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "KB Link Engine",
+  "version": "1.0.0",
+  "description": "Turns Broadcom and VMware KB numbers and links into working internal and external links.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess",
+    "offscreen",
+    "scripting",
+    "storage"
+  ],
+  "optional_host_permissions": ["https://knowledge.broadcom.com/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": {
+    "default_title": "KB Link Engine",
+    "default_popup": "src/popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "options_ui": { "page": "src/options.html", "open_in_tab": true },
+  "omnibox": { "keyword": "kb" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
