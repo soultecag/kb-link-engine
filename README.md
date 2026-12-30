@@ -18,10 +18,21 @@ email. This extension finds the KB numbers in any text and builds the right link
 1. Download this repository (**Code > Download ZIP**) and unpack it, or clone it.
 2. Open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the `extension` folder.
+4. Click **Load unpacked** and choose the `extension` folder **inside** the unpacked `kb-link-engine-main` folder.
 5. Optional: pin the icon with the puzzle piece menu.
 
 Chrome 120 or later is required. After an update, click the reload arrow on the extension's card.
+
+Keep the folder where it is after installing: Chrome loads the extension from there.
+
+### "Manifest file is missing or unreadable"
+
+Chrome shows this error when you select the outer `kb-link-engine-main` folder. The file it looks for, `manifest.json`,
+is one level down in `extension`. Click **Cancel**, then **Load unpacked** again, and select the `extension` folder.
+
+If you see another `kb-link-engine-main` folder first, open that one too. Some unzip tools add an extra folder.
+
+![Select the extension folder inside kb-link-engine-main, not kb-link-engine-main itself](docs/install-folder.png)
 
 ## Use
 
